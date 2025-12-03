@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+float tambah(float a, float b) { return a + b; }
+float kurang(float a, float b) { return a - b; }
+float kali(float a, float b) { return a * b; }
+float bagi(float a, float b) {
+    if (b == 0) {
+        cout << "Ups! Gak bisa bagi dengan nol" << endl;
+        return 0;
+    }
+    return a / b;
+}
+
+void sapaPengguna() {
+    cout << " Halo! Saya Kalkulator Ramah." << endl;
+    cout << "Silakan pilih operasi: + - * /" << endl;
+}
+
+int main() { 
+    float x, y;
+    char operasi;
+
+    sapaPengguna();
+    cout << "Masukkan ekspresi (contoh: 7 * 2): ";
+    cin >> x >> operasi >> y;
+
+    cout << " Memproses... ";
+    switch (operasi) {
+        case '+': cout << "Hasilnya adalah: " << tambah(x, y) << endl; break;
+        case '-': cout << "Hasilnya adalah: " << kurang(x, y) << endl; break;
+        case '*': cout << "Hasilnya adalah: " << kali(x, y) << endl; break;
+        case '/': cout << "Hasilnya adalah: " << bagi(x, y) << endl; break;
+        default: cout << "Hmm... Operasi tidak dikenali " << endl;
+    }
+
+    return 0;
+}
